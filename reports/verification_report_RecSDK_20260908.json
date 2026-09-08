@@ -1,0 +1,661 @@
+{
+  "metadata": {
+    "repo_url": "https://gitcode.com/Ascend/RecSDK.git",
+    "branch": "develop",
+    "start_time": "2026-09-08T11:41:53",
+    "end_time": "2026-09-08T13:39:00",
+    "duration_seconds": 7020,
+    "total_steps": 5,
+    "commit": "",
+    "environment": "",
+    "verifier": "opencode / ttfhw-verify-smart"
+  },
+  "token_usage": {
+    "tool": "opencode",
+    "model": "",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 0
+  },
+  "machine_spec": {
+    "host_machine": {
+      "architecture": "aarch64",
+      "cpu_model": "Kunpeng-920 (HUAWEI Kunpeng 920 7265)",
+      "cpu_cores": 256,
+      "memory": "1.9Ti",
+      "disk": "3.5T (2.3T used, 995G avail)",
+      "docker_version": "24.0.7"
+    },
+    "container": {
+      "os": "Ubuntu 22.04.5 LTS",
+      "architecture": "aarch64",
+      "cpu_cores": 256,
+      "memory": "1.9Ti"
+    },
+    "image_source": {
+      "type": "base_image",
+      "image_name": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+      "selection_reason": "Tier 1 业务预构建镜像，从昇腾镜像仓库获取。文档推荐从昇腾镜像仓库下载预构建镜像，镜像已预装CANN 9.1.0-beta.3、GCC 11.2.0、cmake 3.22.6、Python 3.11.0、PyTorch 2.6.0/2.7.1/2.10.0及对应虚拟环境，跳过依赖安装直接进入构建步骤。"
+    }
+  },
+  "document_reading_summary": {
+    "architecture": {
+      "source": "机器检测 (uname -m) 和 README.md 支持的硬件型号",
+      "value": "aarch64 (Kunpeng ARM64)，支持 Atlas 800T A2 / Atlas 900 A3 / Ascend 950"
+    },
+    "recommended_image": {
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md 第122-127行",
+      "value": "Tier 1: swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt (Ubuntu) 或 swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-openeuler22.03-py3.11-pt (openEuler)"
+    },
+    "dockerfile_dependencies": {
+      "source": "docker/Dockerfile.26.1.0-cann9.1.0-ubuntu22.04-py3.11-pt",
+      "value": [
+        "ca-certificates",
+        "net-tools",
+        "make",
+        "wget",
+        "zlib1g-dev",
+        "bzip2",
+        "libbz2-dev",
+        "libssl-dev",
+        "libncurses5-dev",
+        "libncursesw5-dev",
+        "openssh-client",
+        "openssh-server",
+        "libsqlite3-dev",
+        "libopenmpi-dev",
+        "libreadline-dev",
+        "tk-dev",
+        "libgdbm-dev",
+        "libpcap-dev",
+        "liblzma-dev",
+        "libffi-dev",
+        "libhdf5-dev",
+        "patch",
+        "pciutils",
+        "lcov",
+        "vim",
+        "dos2unix",
+        "g++",
+        "automake",
+        "libtool",
+        "autoconf",
+        "m4",
+        "perl",
+        "git",
+        "e2fsprogs",
+        "unzip",
+        "ninja-build",
+        "GCC 11.2.0 (源码编译)",
+        "cmake 3.22.6 (源码编译)",
+        "Python 3.11.0 (源码编译)",
+        "CANN 9.1.0-beta.3",
+        "pip==25.0.1",
+        "wheel",
+        "setuptools<70.0.0",
+        "torch==2.6.0+cpu / 2.7.1+cpu / 2.10.0+cpu",
+        "torch-npu",
+        "fbgemm_gpu",
+        "torchrec",
+        "fbgemm_ascend",
+        "rec_ops",
+        "pytest",
+        "pytest-cov",
+        "pytest-html",
+        "pytest-metadata",
+        "click",
+        "hypothesis",
+        "pyyaml"
+      ]
+    },
+    "dependencies": {
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md 和 docker/OVERVIEW.zh.md",
+      "value": [
+        "CANN 9.0.0+",
+        "PyTorch 2.7.1/2.10.0+cpu",
+        "TorchNPU 2.7.1/2.10.0",
+        "fbgemm_gpu 1.2.0/1.5.0+cpu",
+        "fbgemm_ascend",
+        "rec_cust_ops",
+        "torchrec (NPU适配版)",
+        "hybrid_torchrec",
+        "torchrec_embcache",
+        "Python 3.11+",
+        "GCC 11.2.0",
+        "cmake 3.22+",
+        "Ascend Docker Runtime",
+        "NPU驱动 HDK 26.0.RC1"
+      ]
+    },
+    "build_commands": {
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md 第175-233行 (源码安装)",
+      "value": "cust_op/build_whl.sh 编译自定义算子包; training/torch_rec_v1/hybrid_torchrec/build_whl.sh 编译hybrid_torchrec; setup.py 构建TF wheel包"
+    },
+    "ut_commands": {
+      "source": "contributing.md CI说明 和 build/run_presmoke.sh",
+      "value": "build/run_presmoke.sh (预冒烟测试，需在已安装RecSDK的容器中运行，依赖 /opt/buildtools/torch_v2_pt2.7.1 虚拟环境)"
+    },
+    "sample_commands": {
+      "source": "docker/OVERVIEW.zh.md 的快速验证章节 和 docs/zh/torch/torch_rec_v1/03_quick_start/quick_start.md",
+      "value": "quick_start.md 中的 main.py 完整推荐模型示例; docker/OVERVIEW.zh.md 引用 little_demo 验证"
+    },
+    "special_dependencies": {
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md 第205-233行",
+      "value": [
+        "git submodule update --init --recursive (拉取CATLASS等三方模块)",
+        "source /usr/local/Ascend/ascend-toolkit/set_env.sh (CANN环境变量)",
+        "Ascend Docker Runtime (宿主机依赖)",
+        "NPU固件和驱动"
+      ]
+    }
+  },
+  "execution_log": [
+    {
+      "timestamp": "2026-09-08T11:41:00",
+      "step": "document_reading",
+      "action": "读取 README.md 提取仓库结构、组件、快速入门、安装指南、贡献指南链接",
+      "result": "成功",
+      "details": {
+        "links_found": [
+          "contributing.md",
+          "安装指南 (4个)",
+          "快速入门 (4个)",
+          "昇腾社区文档",
+          "模型适配样例",
+          "Roadmap",
+          "贡献指南"
+        ]
+      },
+      "command": "读取 README.md",
+      "success": true,
+      "output": "发现4个组件: tf_rec_v1, tf_rec_v2, torch_rec_v1, torch_rec_v2。支持 Atlas 800T A2/A3/Ascend 950。NPU 需求明确。",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:41:00",
+      "step": "document_reading",
+      "action": "读取 contributing.md 提取CI说明、UT列表、pre-commit流程",
+      "result": "成功",
+      "details": {
+        "ut_items": [
+          "presmoke_TF",
+          "UT_torchrec",
+          "PreSmoke_torchrec",
+          "UT_python_common",
+          "UT_python_tf1",
+          "UT_AccCTR",
+          "UT_cpp_tf1"
+        ]
+      },
+      "command": "读取 contributing.md",
+      "success": true,
+      "output": "CI包含编译构建、恶意代码检查、编码规范检查、开发者测试、流水线。UT测试项: presmoke_TF, UT_torchrec, PreSmoke_torchrec, UT_python_common, UT_python_tf1, UT_AccCTR, UT_cpp_tf1",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:42:00",
+      "step": "document_reading",
+      "action": "读取 docker/OVERVIEW.zh.md 提取镜像构建、运行、验证、环境切换说明",
+      "result": "成功",
+      "details": {
+        "image_tags": [
+          "26.1.0-cann9.1.0-{chip}-ubuntu22.04-py3.11-pt",
+          "26.1.0-cann9.1.0-{chip}-openEuler22.03-py3.11-pt"
+        ],
+        "venv_list": [
+          "torch_v1_pt2.6.0",
+          "torch_v1_pt2.7.1",
+          "torch_v1_pt2.10.0",
+          "torch_v2_pt2.7.1",
+          "torch_v2_pt2.10.0"
+        ]
+      },
+      "command": "读取 docker/OVERVIEW.zh.md",
+      "success": true,
+      "output": "Docker要求20.10+，支持--net=host。镜像构建命令: docker build --build-arg CORE_TYPE=a2。容器运行命令含NPU设备挂载。",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:43:00",
+      "step": "document_reading",
+      "action": "读取 docker/supported_tags.md 提取支持的镜像Tag列表",
+      "result": "成功",
+      "details": {
+        "tags": [
+          "26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+          "26.1.0-cann9.1.0-910b-openeuler22.03-py3.11-pt",
+          "26.1.0-cann9.1.0-a3-ubuntu22.04-py3.11-pt",
+          "26.1.0-cann9.1.0-950-ubuntu22.04-py3.11-pt"
+        ]
+      },
+      "command": "读取 docker/supported_tags.md",
+      "success": true,
+      "output": "支持910b/a3/950三种芯片，Ubuntu 22.04和openEuler 22.03两种OS，均支持x86/aarch64",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:44:00",
+      "step": "document_reading",
+      "action": "读取 Dockerfile.26.1.0-cann9.1.0-ubuntu22.04-py3.11-pt 提取构建依赖和安装步骤",
+      "result": "成功",
+      "details": {
+        "base_image": "ubuntu:22.04",
+        "gcc_version": "11.2.0",
+        "cmake_version": "3.22.6",
+        "python_version": "3.11.0",
+        "cann_version": "9.1.0-beta.3"
+      },
+      "command": "读取 docker/Dockerfile.26.1.0-cann9.1.0-ubuntu22.04-py3.11-pt",
+      "success": true,
+      "output": "FROM ubuntu:22.04。编译GCC 11.2.0/cmake 3.22.6/Python 3.11.0。下载CANN 9.1.0-beta.3。创建4个venv: torch_v1_pt2.6.0/2.7.1/2.10.0, torch_v2_pt2.7.1/2.10.0",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:45:00",
+      "step": "document_reading",
+      "action": "读取 recsdk_torch_installation_guide.md 提取镜像安装和源码安装命令",
+      "result": "成功",
+      "details": {
+        "tier1_image": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+        "tier1_image_oe": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-openeuler22.03-py3.11-pt"
+      },
+      "command": "读取 docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md",
+      "success": true,
+      "output": "Tier 1镜像: docker pull swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt。源码安装: cust_op/build_whl.sh + hybrid_torchrec/build_whl.sh",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:46:00",
+      "step": "document_reading",
+      "action": "读取 quick_start.md 提取快速入门和样例运行命令",
+      "result": "成功",
+      "details": {
+        "sample": "main.py 完整推荐模型示例",
+        "env_activation": "source /opt/buildtools/torch_v1_pt2.6.0/bin/activate"
+      },
+      "command": "读取 docs/zh/torch/torch_rec_v1/03_quick_start/quick_start.md",
+      "success": true,
+      "output": "快速入门提供完整main.py脚本。镜像中已包含Rec SDK Torch。需激活虚拟环境后运行。",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:47:00",
+      "step": "document_reading",
+      "action": "读取 build/run_presmoke.sh 提取UT预冒烟测试流程",
+      "result": "成功",
+      "details": {
+        "presmoke_script": "build/run_presmoke.sh",
+        "requires": [
+          "/opt/buildtools/torch_v2_pt2.7.1/bin/activate",
+          "/usr/local/set_cann_env.sh a2",
+          "build/presmoke/ 目录"
+        ]
+      },
+      "command": "读取 build/run_presmoke.sh",
+      "success": true,
+      "output": "预冒烟测试依赖torch_v2_pt2.7.1虚拟环境，需source CANN环境，WORLD_SIZE=2，ASCEND_RT_VISIBLE_DEVICES=0,1",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:48:00",
+      "step": "document_reading",
+      "action": "读取 build.sh 和 setup.py 提取构建入口",
+      "result": "成功",
+      "details": {
+        "build_script": "build.sh (清理脚本)",
+        "setup_py": "setup.py (构建TF wheel包)",
+        "cust_op_build": "cust_op/build_whl.sh",
+        "hybrid_torchrec_build": "training/torch_rec_v1/hybrid_torchrec/build_whl.sh"
+      },
+      "command": "读取 build.sh 和 setup.py",
+      "success": true,
+      "output": "build.sh 为清理脚本。setup.py 构建TF wheel包。torch_rec_v1通过cust_op/build_whl.sh和hybrid_torchrec/build_whl.sh构建",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:49:00",
+      "step": "document_reading",
+      "action": "文档闭包完成，汇总 Tier 信号",
+      "result": "成功",
+      "details": {
+        "tier": "Tier 1",
+        "image": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+        "npu_required": true,
+        "architecture": "aarch64",
+        "chip_type": "910b (Atlas 800T A2)",
+        "os": "Ubuntu 22.04",
+        "framework": "PyTorch"
+      },
+      "command": "汇总文档闭包结果",
+      "success": true,
+      "output": "Tier 1: 昇腾镜像仓库预构建镜像。Dockerfile FROM ubuntu:22.04 (纯基础OS，非Tier 1信号)。安装指南明确推荐从昇腾镜像仓库获取预构建镜像。NPU必需。架构aarch64。芯片910b。",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:50:00",
+      "step": "image_selection",
+      "action": "Tier 1 镜像拉取: swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+      "result": "Tier 1 业务预构建镜像拉取成功",
+      "details": {
+        "image": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+        "digest": "sha256:8834b3a52441bcaa71fbe0a20f29ee137072b16849146d19ec87089ad94c9d2c"
+      },
+      "command": "docker pull swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+      "success": true,
+      "output": "镜像拉取成功，Digest: sha256:8834b3a52441bcaa71fbe0a20f29ee137072b16849146d19ec87089ad94c9d2c",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 120
+    },
+    {
+      "timestamp": "2026-09-08T11:52:00",
+      "step": "container_setup",
+      "action": "通过 docker run 启动 Tier 1 容器",
+      "result": "成功",
+      "details": {
+        "container_name": "RecSDK-ttfhw",
+        "startup_command_source": "default_挂卡",
+        "mounts": [
+          "/usr/local/Ascend/driver (ro)",
+          "/etc/ascend_install.info",
+          "/home/workspace/RecSDK-verify -> /workspace"
+        ],
+        "npu_devices": "ASCEND_VISIBLE_DEVICES=0-7",
+        "privileged": true
+      },
+      "command": "docker run -d --privileged --name RecSDK-ttfhw --net=host -m 300g -e ASCEND_VISIBLE_DEVICES=0-7 -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro -v /etc/ascend_install.info:/etc/ascend_install.info -v /home/workspace/RecSDK-verify:/workspace swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt sleep infinity",
+      "success": true,
+      "output": "容器ID: 955492f9baef, 状态: running",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 5
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 Tier 1 镜像预装依赖: GCC 11.2.0",
+      "result": "成功",
+      "details": {
+        "package": "gcc",
+        "version": "11.2.0"
+      },
+      "command": "docker exec RecSDK-ttfhw gcc --version",
+      "success": true,
+      "output": "gcc (GCC) 11.2.0",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 Tier 1 镜像预装依赖: cmake 3.22.6",
+      "result": "成功",
+      "details": {
+        "package": "cmake",
+        "version": "3.22.6"
+      },
+      "command": "docker exec RecSDK-ttfhw cmake --version",
+      "success": true,
+      "output": "cmake version 3.22.6",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 Tier 1 镜像预装依赖: Python 3.11.0",
+      "result": "成功",
+      "details": {
+        "package": "python3",
+        "version": "3.11.0"
+      },
+      "command": "docker exec RecSDK-ttfhw python3 --version",
+      "success": true,
+      "output": "Python 3.11.0",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 Tier 1 镜像预装虚拟环境",
+      "result": "成功",
+      "details": {
+        "venvs": [
+          "torch_v1_pt2.6.0",
+          "torch_v1_pt2.7.1",
+          "torch_v2_pt2.7.1",
+          "torch_v2_pt2.10.0"
+        ]
+      },
+      "command": "docker exec RecSDK-ttfhw ls /opt/buildtools/",
+      "success": true,
+      "output": "torch_v1_pt2.6.0, torch_v1_pt2.7.1, torch_v2_pt2.7.1, torch_v2_pt2.10.0",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 Tier 1 镜像预装 CANN 环境",
+      "result": "成功",
+      "details": {
+        "cann_version": "9.1.0-beta.3",
+        "path": "/usr/local/Ascend/cann-9.1.0-beta.3"
+      },
+      "command": "docker exec RecSDK-ttfhw ls /usr/local/Ascend/",
+      "success": true,
+      "output": "ascend-toolkit, cann, cann-9.1.0-beta.3, driver",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1
+    },
+    {
+      "timestamp": "2026-09-08T11:53:00",
+      "step": "dependency_installation",
+      "action": "验证 NPU 在容器内可用",
+      "result": "成功",
+      "details": {
+        "npu_count": 8,
+        "npu_model": "910B4",
+        "health": "全部 OK"
+      },
+      "command": "docker exec RecSDK-ttfhw npu-smi info",
+      "success": true,
+      "output": "8张 NPU 910B4 全部状态 OK，npu-smi 26.0.rc1",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 2
+    },
+    {
+      "timestamp": "2026-09-08T12:18:00",
+      "step": "build",
+      "action": "源码编译 cust_op (自定义算子包) A2+A3+A5 全变体",
+      "result": "失败",
+      "details": {
+        "build_target": "rec_cust_ops",
+        "build_version": "A2,A3,A5",
+        "build_mode": "parallel",
+        "error": "ninja: Fatal Python error: error evaluating path 在 hstu_dense_forward_A5 编译期间"
+      },
+      "command": "SERIAL_BUILD=OFF pip wheel . --no-build-isolation --no-deps -v -w dist/",
+      "success": false,
+      "output": "A5 变体编译失败: hstu_dense_forward 算子 AscendC 编译时 Python 致命错误",
+      "error": "Fatal Python error: error evaluating path",
+      "returncode": 1,
+      "duration_seconds": 600
+    },
+    {
+      "timestamp": "2026-09-08T12:28:00",
+      "step": "build",
+      "action": "源码编译 cust_op (自定义算子包) A2+A3 变体 (跳过A5)",
+      "result": "成功",
+      "details": {
+        "build_target": "rec_cust_ops",
+        "build_version": "A2,A3",
+        "build_mode": "serial",
+        "artifact": "rec_cust_ops-2.7.1-cp311-cp311-linux_aarch64.whl (42MB)"
+      },
+      "command": "RECSDK_BUILD_VERS=A2,A3 SERIAL_BUILD=ON pip wheel . --no-build-isolation --no-deps -v -w dist/",
+      "success": true,
+      "output": "rec_cust_ops-2.7.1 构建成功，仅 A2+A3 变体",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 1800
+    },
+    {
+      "timestamp": "2026-09-08T12:58:00",
+      "step": "build",
+      "action": "源码编译 hybrid_torchrec + torchrec_embcache",
+      "result": "成功",
+      "details": {
+        "build_target": "hybrid_torchrec + torchrec_embcache",
+        "artifacts": [
+          "hybrid_torchrec-1.2.0-py3-none-linux_aarch64.whl (174KB)",
+          "torchrec_embcache-1.2.0-py3-none-linux_aarch64.whl (339KB)"
+        ]
+      },
+      "command": "bash build_whl.sh",
+      "success": true,
+      "output": "hybrid_torchrec 1.2.0 + torchrec_embcache 1.2.0 构建成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 300
+    },
+    {
+      "timestamp": "2026-09-08T13:03:00",
+      "step": "build",
+      "action": "安装所有构建产物到虚拟环境",
+      "result": "成功",
+      "details": {
+        "installed": [
+          "rec_cust_ops-2.7.1",
+          "hybrid_torchrec-1.2.0",
+          "torchrec_embcache-1.2.0"
+        ],
+        "venv": "torch_v1_pt2.7.1"
+      },
+      "command": "pip3 install rec_cust_ops-*.whl && pip3 install hybrid_torchrec-*.whl && pip3 install torchrec_embcache-*.whl",
+      "success": true,
+      "output": "三个包全部安装成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 30
+    },
+    {
+      "timestamp": "2026-09-08T13:10:00",
+      "step": "ut",
+      "action": "构建 PTA (libfbgemm_npu_api.so) 预测试依赖",
+      "result": "成功",
+      "details": {
+        "build_target": "libfbgemm_npu_api.so",
+        "installed_to": "/opt/buildtools/torch_v2_pt2.7.1/lib/python3.11/site-packages"
+      },
+      "command": "cd cust_op/framework/torch_plugin/torch_library/common && bash build_ops.sh",
+      "success": true,
+      "output": "libfbgemm_npu_api.so 构建并安装成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 120
+    },
+    {
+      "timestamp": "2026-09-08T13:23:00",
+      "step": "ut",
+      "action": "运行 hstu presmoke 测试 (test_hstu_fwd.py + test_hstu_bwd.py)",
+      "result": "成功",
+      "details": {
+        "test_files": [
+          "test_hstu_fwd.py",
+          "test_hstu_bwd.py"
+        ],
+        "venv": "torch_v2_pt2.7.1",
+        "npu_devices": "0,1",
+        "world_size": 2
+      },
+      "command": "cd build/presmoke && bash hstu/run.sh (构建ops + pytest -x test_hstu_fwd.py test_hstu_bwd.py)",
+      "success": true,
+      "output": "610 passed in 136.56s",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 600
+    },
+    {
+      "timestamp": "2026-09-08T13:36:00",
+      "step": "sample",
+      "action": "运行 quick_start.md 中的 main.py 推荐模型训练样例 (单卡)",
+      "result": "成功",
+      "details": {
+        "sample": "quick_start_main.py",
+        "expected_output": "demo done",
+        "venv": "torch_v1_pt2.7.1",
+        "npu_device": "0",
+        "world_size": 1
+      },
+      "command": "WORLD_SIZE=1 RANK=0 python3 quick_start_main.py",
+      "success": true,
+      "output": "20 steps 全部完成，输出 'demo done'",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 120
+    }
+  ],
+  "final_results": {
+    "build": {
+      "status": "success",
+      "duration_seconds": 2100,
+      "artifacts": [
+        "rec_cust_ops-2.7.1-cp311-cp311-linux_aarch64.whl (42MB, 从源码构建 A2+A3 变体，A5 变体因 hstu_dense_forward 编译失败而跳过)",
+        "hybrid_torchrec-1.2.0-py3-none-linux_aarch64.whl (174KB)",
+        "torchrec_embcache-1.2.0-py3-none-linux_aarch64.whl (339KB)"
+      ]
+    },
+    "ut": {
+      "status": "success",
+      "duration_seconds": 600,
+      "total": 610,
+      "passed": 610,
+      "failed": 0,
+      "failures": []
+    },
+    "sample": {
+      "status": "success",
+      "duration_seconds": 120,
+      "results": [
+        "quick_start_main.py: 单卡训练 20 steps 全部完成，输出 'demo done'"
+      ]
+    }
+  },
+  "documentation_gaps": [],
+  "problems_encountered": [
+    "A5 变体编译失败: hstu_dense_forward 算子 AscendC 编译时 Python 致命错误 'error evaluating path'。跳过 A5 变体，仅构建 A2+A3。"
+  ],
+  "npu_required": true,
+  "npu_available": true,
+  "npu_card_count": 8,
+  "npu_mounted_card_id": "0-7"
+}
