@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "repo_url": "https://gitcode.com/huiyangpeng/RecSDK.git",
+    "branch": "0908_dev",
+    "start_time": "2026-09-10T17:08:32",
+    "end_time": "2026-09-10T17:25:29",
+    "duration_seconds": 1017,
+    "total_steps": 5,
+    "commit": "ff43fb6ffe449637dcac52fb62c45d2ea4e0482c",
+    "environment": "Docker 容器 RecSDK-ttfhw（--privileged=true，镜像 recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt），宿主机 aarch64/Kunpeng-920/8×910B4，容器内使用物理卡2-7（ASCEND_RT_VISIBLE_DEVICES=2,3,4,5,6,7）",
+    "verifier": "opencode / ttfhw-verify-smart"
+  },
+  "token_usage": {
+    "tool": "opencode",
+    "model": "Kimi-K3",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 0
+  },
+  "machine_spec": {
+    "host_machine": {
+      "architecture": "aarch64",
+      "cpu_model": "HUAWEI Kunpeng 920 7265",
+      "cpu_cores": 256,
+      "disk": "3.5TB(可用884GB)",
+      "docker_version": "24.0.7",
+      "npu": {
+        "available": true,
+        "card_count": 8,
+        "mounted_card_id": 2
+      },
+      "memory": "1.9Ti"
+    },
+    "container": {
+      "os": "Ubuntu 22.04.5 LTS",
+      "architecture": "aarch64",
+      "cpu_cores": 256,
+      "memory": "300Gi(容器限制 -m 300g)"
+    },
+    "image_source": {
+      "type": "base_image",
+      "image_name": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+      "selection_reason": "Tier 1 业务预构建镜像（schema type 仅支持 base_image 枚举）：安装指南明确提供 docker pull 命令，镜像已含 CANN 9.1.0 + PyTorch 2.7.1 + torch_npu + fbgemm_gpu + Rec SDK Torch 全部依赖，本地已存在 aarch64 版本"
+    }
+  },
+  "document_reading_summary": {
+    "architecture": {
+      "source": "宿主机 uname -m / docker/OVERVIEW.zh.md 物理架构自动适配说明",
+      "value": "aarch64（镜像支持 x86/aarch64）"
+    },
+    "recommended_image": {
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md 镜像安装章节",
+      "value": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt（Tier 1 业务预构建镜像，已含 CANN 9.1.0 + PyTorch 2.7.1 + torch_npu + fbgemm_gpu + Rec SDK Torch）"
+    },
+    "dockerfile_dependencies": {
+      "source": "RecSDK/docker/Dockerfile.26.1.0-cann9.1.0-ubuntu22.04-py3.11-pt 及安装指南",
+      "value": "镜像内预装：CANN 9.1.0(toolkit+ops)、PyTorch 2.7.1+cpu、torch_npu 2.7.1、fbgemm_gpu 1.2.0+cpu、Python 3.11，GCC/CMake/OpenMPI 为源码编译安装（详见 docker/Dockerfile.26.1.0-cann9.1.0-ubuntu22.04-py3.11-pt）"
+    },
+    "dependencies": {
+      "source": "安装指南-容器内训练框架依赖/训练加速库依赖章节",
+      "value": [
+        "CANN 9.1.0",
+        "PyTorch 2.7.1+cpu",
+        "TorchNPU 2.7.1",
+        "fbgemm_gpu==1.2.0+cpu (pip3 install -i https://download.pytorch.org/whl/cpu)",
+        "torchrec 1.2.0+npu(镜像内置)"
+      ]
+    },
+    "build_commands": {
+      "source": "安装指南-源码安装章节 + training/torch_rec_v1/hybrid_torchrec/build_whl.sh",
+      "value": "cd RecSDK/training/torch_rec_v1/hybrid_torchrec && bash build_whl.sh && cd dist && pip3 install hybrid_torchrec-*.whl && pip3 install -r requirements.txt && pip3 install torchrec_embcache-*-py3-none-linux*.whl"
+    },
+    "ut_commands": {
+      "source": "安装指南-安装验证-UT验证章节 + test/dt/test_all.sh",
+      "value": "cd RecSDK/training/torch_rec_v1/hybrid_torchrec/test/dt && bash test_all.sh（pytest ./ --cov=hybrid_torchrec）"
+    },
+    "sample_commands": {
+      "source": "docs/zh/torch/torch_rec_v1/03_quick_start/quick_start.md 启动模型训练章节",
+      "value": "单卡: WORLD_SIZE=1 RANK=0 python3 main.py（预期输出 demo done）；多卡(2卡): torchrun --rdzv-backend=c10d --rdzv-endpoint=localhost:6000 --nnodes=1 --nproc-per-node=2 main.py"
+    },
+    "special_dependencies": {
+      "source": "安装指南-安装自定义算子相关包章节",
+      "value": [
+        "fbgemm_ascend 1.2.0(镜像内置,源码编译耗时长)",
+        "rec_cust_ops 2.7.1(镜像内置,源码编译需 git submodule update --init --recursive 拉取 CATLASS)",
+        "TorchRec昇腾注册包 torchrec_npu(镜像内置)"
+      ]
+    }
+  },
+  "execution_log": [
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取 README.md，了解 Rec SDK 组件结构（tf_rec_v1/v2、torch_rec_v1/v2）、安装指南与快速入门入口",
+      "result": "成功",
+      "details": {
+        "文档路径": "RecSDK/README.md",
+        "关键结论": "Rec SDK 是昇腾平台搜推广训练 SDK，分 TF/Torch 四类组件，安装指南在 docs/zh 下"
+      },
+      "command": "cat RecSDK/README.md",
+      "success": true,
+      "output": "Rec SDK作为面向互联网市场搜索推荐广告的应用使能SDK产品…含 tf_rec_v1/tf_rec_v2/torch_rec_v1/torch_rec_v2 四组件",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 3
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取贡献指南 contributing.md，提取 CI 检查项与 UT 入口线索",
+      "result": "成功",
+      "details": {
+        "文档路径": "RecSDK/contributing.md",
+        "关键结论": "CI 含 Build_torchrec/UT_torchrec/UT_python_common 等；未含环境搭建命令，UT 入口需到安装指南查找"
+      },
+      "command": "cat RecSDK/contributing.md",
+      "success": true,
+      "output": "CI检查项目: Build_TF, Build_torchrec, UT_torchrec, PreSmoke_torchrec, UT_python_common...",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 2
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取 docker/OVERVIEW.zh.md 与 supported_tags.md，提取镜像 tag 规范、容器启动命令、镜像构建命令",
+      "result": "成功",
+      "details": {
+        "文档路径": "RecSDK/docker/OVERVIEW.zh.md",
+        "关键结论": "tag 含 RecSDK版本-CANN版本-芯片-OS-Python-框架；docker run 需挂 driver 与 ascend_install.info，设 ASCEND_VISIBLE_DEVICES；支持 x86/aarch64",
+        "下一跳": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md"
+      },
+      "command": "cat RecSDK/docker/OVERVIEW.zh.md RecSDK/docker/supported_tags.md",
+      "success": true,
+      "output": "docker pull/build 说明；26.1.0 tag 支持 x86/aarch64，CORE_TYPE=a2 对应 910b",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 3
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取 torch_rec_v1 安装指南，发现昇腾镜像仓库预构建镜像（Tier 1 信号）并提取完整 docker pull 命令与源码安装/UT 验证流程",
+      "result": "成功",
+      "details": {
+        "文档路径": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md",
+        "关键结论": "推荐镜像安装；预构建镜像 swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt 已含 CANN9.1.0/PyTorch2.7.1/torch_npu/fbgemm_gpu/Rec SDK Torch；UT 验证为 training/torch_rec_v1/hybrid_torchrec/test/dt 下 bash test_all.sh",
+        "docker_pull": "docker pull swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt"
+      },
+      "command": "cat docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md",
+      "success": true,
+      "output": "镜像安装为推荐方案；源码安装: hybrid_torchrec build_whl.sh; cust_op RECSDK_BUILD_VERS=A2 bash build_whl.sh; UT: bash test_all.sh",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 4
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取 torch_rec_v1 快速入门 quick_start.md，提取样例模型脚本与启动命令、容器环境变量刷新方法",
+      "result": "成功",
+      "details": {
+        "文档路径": "docs/zh/torch/torch_rec_v1/03_quick_start/quick_start.md",
+        "关键结论": "镜像内置 /opt/buildtools/torch_v1_pt2.7.1 虚拟环境需激活；单卡样例 WORLD_SIZE=1 RANK=0 python3 main.py，预期输出 demo done；多卡用 torchrun"
+      },
+      "command": "cat docs/zh/torch/torch_rec_v1/03_quick_start/quick_start.md",
+      "success": true,
+      "output": "source /usr/local/Ascend/cann/set_env.sh; source /opt/buildtools/torch_v1_pt2.7.1/bin/activate; WORLD_SIZE=1 RANK=0 python3 main.py",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 3
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "读取 build.sh、setup.py、hybrid_torchrec/build_whl.sh、test/dt/test_all.sh，确认构建与 UT 入口脚本",
+      "result": "成功",
+      "details": {
+        "文档路径": "RecSDK/build.sh, setup.py, training/torch_rec_v1/hybrid_torchrec/build_whl.sh, test/dt/test_all.sh",
+        "关键结论": "根 build.sh 仅清理；setup.py 为 TF 包构建（需 python3.7）；torch 组件构建入口为 hybrid_torchrec/build_whl.sh；UT 为 pytest ./ --cov"
+      },
+      "command": "cat build.sh setup.py training/torch_rec_v1/hybrid_torchrec/build_whl.sh training/torch_rec_v1/hybrid_torchrec/test/dt/test_all.sh",
+      "success": true,
+      "output": "build_whl.sh 根据 torch 版本匹配 torchrec；test_all.sh 执行 pytest ./ --cov=hybrid_torchrec",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 2
+    },
+    {
+      "timestamp": "2026-09-10T17:11:34",
+      "step": "document_reading",
+      "action": "检查宿主机环境：aarch64 架构、8×910B4 NPU、Docker 24.0.7、Ascend Docker Runtime 已装、目标镜像已在本地",
+      "result": "成功",
+      "details": {
+        "架构": "aarch64",
+        "NPU": "8×910B4(卡0/1被占用，按用户要求使用卡2-7)",
+        "镜像": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt 已存在本地(e90a0a20a8e3)"
+      },
+      "command": "npu-smi info; docker images; uname -m",
+      "success": true,
+      "output": "910B4 OK×8; recsdk 26.1.0 ubuntu22.04 pt 镜像已在本地",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 2
+    },
+    {
+      "timestamp": "2026-09-10T17:15:18",
+      "step": "image_selection",
+      "action": "Tier 1 命中：安装指南明确给出昇腾镜像仓库预构建镜像 docker pull 命令，本地已存在该镜像(aarch64)，直接选用，无需 docker pull",
+      "result": "成功",
+      "details": {
+        "tier": "Tier 1 业务预构建镜像",
+        "镜像": "swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt",
+        "镜像ID": "e90a0a20a8e3",
+        "选择原因": "安装指南推荐镜像安装方案，镜像已含 CANN9.1.0/PyTorch2.7.1/torch_npu/fbgemm_gpu/torch_rec_v1，宿主机为 aarch64+910B4 与镜像 910b 标识匹配"
+      },
+      "command": "docker images | grep recsdk",
+      "success": true,
+      "output": "recsdk 26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt e90a0a20a8e3 19.9GB",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 2
+    },
+    {
+      "timestamp": "2026-09-10T17:15:18",
+      "step": "container_setup",
+      "action": "clone 仓库源码到工作目录（/home/workspace/RecSDK-verify 已有他人未提交修改，改用 RecSDK-ttfhw-verify）",
+      "result": "成功",
+      "details": {
+        "工作目录": "/home/workspace/RecSDK-ttfhw-verify",
+        "commit": "ff43fb6ffe449637dcac52fb62c45d2ea4e0482c",
+        "分支": "0908_dev"
+      },
+      "command": "git clone --depth 1 --branch 0908_dev /home/wyq/recsdk-skill-check/0910/RecSDK /home/workspace/RecSDK-ttfhw-verify",
+      "success": true,
+      "output": "Cloning into done. 92M",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 30
+    },
+    {
+      "timestamp": "2026-09-10T17:15:18",
+      "step": "container_setup",
+      "action": "按文档 run_docker.sh 启动命令启动容器，按用户要求增加 --privileged=true，ASCEND_VISIBLE_DEVICES=2-7 避开卡0/1",
+      "result": "成功",
+      "details": {
+        "容器名": "RecSDK-ttfhw",
+        "startup_command_source": "readme",
+        "特殊参数": "--privileged=true（用户要求）; ASCEND_VISIBLE_DEVICES=2-7（用户要求不用卡0/1）",
+        "挂载": "/home/workspace/RecSDK-ttfhw-verify:/workspace, driver, ascend_install.info"
+      },
+      "command": "docker run -d --name RecSDK-ttfhw --privileged=true --shm-size=300g -m 300g -e ASCEND_VISIBLE_DEVICES=2-7 -v /etc/localtime:/etc/localtime:ro -v /etc/ascend_install.info:/etc/ascend_install.info:ro -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro -v /home/workspace/RecSDK-ttfhw-verify:/workspace swr.cn-south-1.myhuaweicloud.com/ascendhub/recsdk:26.1.0-cann9.1.0-910b-ubuntu22.04-py3.11-pt /bin/bash -c \"sleep infinity\"",
+      "success": true,
+      "output": "RecSDK-ttfhw Up",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 5
+    },
+    {
+      "timestamp": "2026-09-10T17:15:18",
+      "step": "container_setup",
+      "action": "容器内验证 NPU 环境与预装依赖：torch 2.7.1+cpu、torch_npu 2.7.1.post4、fbgemm_gpu 1.2.0、fbgemm_ascend 1.2.0、torch_rec_v1 26.1.0 均可用",
+      "result": "成功",
+      "details": {
+        "发现": "--privileged 模式下 8 卡全部可见，通过 ASCEND_RT_VISIBLE_DEVICES=2,3,4,5,6,7 将逻辑设备映射到物理卡2-7（device_count=6），确保不使用卡0/1"
+      },
+      "command": "docker exec RecSDK-ttfhw bash /tmp/check_env.sh",
+      "success": true,
+      "output": "device_count: 6; hybrid_torchrec/torchrec/torchrec_embcache import ok; torch-rec-v1 26.1.0",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 30
+    },
+    {
+      "timestamp": "2026-09-10T17:15:18",
+      "step": "dependency_installation",
+      "action": "Tier 1 镜像已预装全部依赖（CANN/PyTorch/torch_npu/fbgemm_gpu/Rec SDK Torch），跳过依赖安装",
+      "result": "跳过",
+      "details": {
+        "验证项": "torch.npu.is_available()=True, device_count=6(ASCEND_RT_VISIBLE_DEVICES限制后), 关键包均可导入"
+      },
+      "command": "python3 -c \"import torch,torch_npu,hybrid_torchrec,torchrec,torchrec_embcache\"",
+      "success": true,
+      "output": "全部导入成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 10
+    },
+    {
+      "timestamp": "2026-09-10T17:21:18",
+      "step": "build_attempt",
+      "action": "用仓库构建脚本 training/torch_rec_v1/hybrid_torchrec/build_whl.sh 构建 hybrid_torchrec 与 torchrec_embcache（venv 内 torch 2.7.1 自动匹配）",
+      "result": "成功",
+      "details": {
+        "耗时秒": 82.8,
+        "产物": "hybrid_torchrec-1.2.0-py3-none-linux_aarch64.whl, torchrec_embcache-1.2.0-py3-none-linux_aarch64.whl",
+        "脚本输出": "[SUCCESS] python3 setup.py bdist_wheel successful"
+      },
+      "command": "cd /workspace/training/torch_rec_v1/hybrid_torchrec && time bash build_whl.sh",
+      "success": true,
+      "output": "real 1m22.824s; dist/ 下生成2个whl",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 83
+    },
+    {
+      "timestamp": "2026-09-10T17:21:18",
+      "step": "build_attempt",
+      "action": "按文档源码安装章节安装新构建的 whl（pip3 install hybrid_torchrec-*.whl; pip3 install -r requirements.txt; pip3 install torchrec_embcache-*.whl）",
+      "result": "成功",
+      "details": {
+        "备注": "hybrid_torchrec/torchrec_embcache 1.2.0 安装到 venv site-packages"
+      },
+      "command": "cd dist && pip3 install hybrid_torchrec-*.whl && pip3 install -r requirements.txt && pip3 install torchrec_embcache-*.whl",
+      "success": true,
+      "output": "安装成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 60
+    },
+    {
+      "timestamp": "2026-09-10T17:21:18",
+      "step": "dependency_installation",
+      "action": "新构建的 hybrid_torchrec 导入时报 ModuleNotFoundError: rec_cust_ops（镜像内置为旧名 rec_ops），按安装指南离线安装章节下载并安装配套 whl",
+      "result": "成功",
+      "details": {
+        "问题": "import hybrid_torchrec 依赖 rec_cust_ops 模块，26.1.0 镜像内置 rec-ops(旧命名)不匹配",
+        "解决": "按文档离线安装章节从 Release v26.2.0-beta.1 下载 rec_cust_ops-2.7.1-cp311-cp311-linux_aarch64.whl(265MB) 并 pip3 install"
+      },
+      "command": "pip3 install /tmp/rec_cust_ops-2.7.1-cp311-cp311-linux_aarch64.whl",
+      "success": true,
+      "output": "reinstall import ok",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 120
+    },
+    {
+      "timestamp": "2026-09-10T17:21:18",
+      "step": "dependency_installation",
+      "action": "首次导入验证时未 source CANN set_env.sh 导致 libhccl.so 缺失报错，补 source 后正常（记录为操作修正）",
+      "result": "成功",
+      "details": {
+        "修正": "所有后续容器命令统一先 source /usr/local/Ascend/cann/set_env.sh"
+      },
+      "command": "source /usr/local/Ascend/cann/set_env.sh && python3 -c 'import hybrid_torchrec'",
+      "success": true,
+      "output": "导入成功",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 10
+    },
+    {
+      "timestamp": "2026-09-10T17:23:46",
+      "step": "ut_execution",
+      "action": "用仓库 UT 脚本 test_all.sh 执行 hybrid_torchrec 全量 DT 用例（pytest --cov），环境：source CANN set_env + venv + ASCEND_RT_VISIBLE_DEVICES=2-7",
+      "result": "成功",
+      "details": {
+        "总用例": 199,
+        "通过": 199,
+        "失败": 0,
+        "覆盖率": "76%(TOTAL)",
+        "退出码": 0
+      },
+      "command": "cd /workspace/training/torch_rec_v1/hybrid_torchrec/test/dt && time bash test_all.sh",
+      "success": true,
+      "output": "199 passed, 28 warnings in 92.87s; UT_EXIT_CODE=0; real 1m37.188s",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 97
+    },
+    {
+      "timestamp": "2026-09-10T17:25:29",
+      "step": "sample_execution",
+      "action": "按快速入门文档提取 main.py 样例脚本，单卡执行 WORLD_SIZE=1 RANK=0 python3 main.py（ASCEND_RT_VISIBLE_DEVICES 映射到物理卡2）",
+      "result": "成功",
+      "details": {
+        "预期输出": "demo done",
+        "实际输出": "20 step 全部完成，末尾输出 demo done",
+        "退出码": 0
+      },
+      "command": "cd /workspace && time WORLD_SIZE=1 RANK=0 python3 main.py",
+      "success": true,
+      "output": "INFO:root:step 19 done; INFO:root:demo done; SAMPLE_EXIT_CODE=0; real 0m24.517s",
+      "error": "",
+      "returncode": 0,
+      "duration_seconds": 25
+    }
+  ],
+  "final_results": {
+    "build": {
+      "status": "success",
+      "duration_seconds": 83,
+      "artifacts": [
+        {
+          "name": "hybrid_torchrec-1.2.0-py3-none-linux_aarch64.whl",
+          "path": "/workspace/training/torch_rec_v1/hybrid_torchrec/dist/hybrid_torchrec-1.2.0-py3-none-linux_aarch64.whl",
+          "size": "170K",
+          "type": "wheel"
+        },
+        {
+          "name": "torchrec_embcache-1.2.0-py3-none-linux_aarch64.whl",
+          "path": "/workspace/training/torch_rec_v1/hybrid_torchrec/dist/torchrec_embcache-1.2.0-py3-none-linux_aarch64.whl",
+          "size": "332K",
+          "type": "wheel"
+        }
+      ],
+      "notes": "使用仓库构建脚本 build_whl.sh；cust_op 算子包按文档建议采用离线 whl 安装（源码编译耗时长且镜像已含配套算子）"
+    },
+    "ut": {
+      "status": "success",
+      "duration_seconds": 97,
+      "total": 199,
+      "passed": 199,
+      "failed": 0,
+      "failures": []
+    },
+    "sample": {
+      "status": "success",
+      "duration_seconds": 25,
+      "results": [
+        {
+          "sample_name": "quick_start 单卡推荐模型训练示例(main.py)",
+          "execution_status": "success",
+          "output_summary": "HybridTrainPipelineSparseDist 完成 20 个 step 训练，输出 demo done，退出码 0",
+          "execution_time": "24.5s"
+        }
+      ]
+    }
+  },
+  "documentation_gaps": [
+    {
+      "time": "2026-09-10T17:25:29",
+      "title": "26.1.0 预构建镜像内置算子包命名与 develop 分支源码不匹配",
+      "body": "镜像内置算子包为 rec-ops 2.7.1（模块名 rec_ops），而 develop/0908_dev 分支 hybrid_torchrec 源码要求 import rec_cust_ops，直接源码安装后导入失败；需额外按离线安装章节下载 Release v26.2.0-beta.1 的 rec_cust_ops whl。安装指南“镜像安装”章节未说明该版本差异。",
+      "source": "docs/zh/torch/torch_rec_v1/02_torch_installation_guide/recsdk_torch_installation_guide.md"
+    }
+  ],
+  "problems_encountered": [
+    {
+      "problem": "26.1.0 镜像内置算子包模块名为 rec_ops（旧命名），仓库 0908_dev 分支新构建的 hybrid_torchrec 要求 import rec_cust_ops，导入报 ModuleNotFoundError",
+      "solution": "按安装指南离线安装章节，从 Release v26.2.0-beta.1 下载 rec_cust_ops-2.7.1-cp311-cp311-linux_aarch64.whl 安装后导入成功",
+      "source": "container_build_install",
+      "timestamp": "2026-09-10T17:21:18"
+    }
+  ]
+}
